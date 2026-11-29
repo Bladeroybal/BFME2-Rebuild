@@ -22,7 +22,9 @@ bool ScoredKillTracker::rva0055A892(const Object *object)
 		return false;
 	}
 
-	Player *player = (m_playerIndex >= 0) ? ThePlayerList->getNthPlayer(m_playerIndex) : NULL;
+	Player *player = NULL;
+	if (m_playerIndex >= 0)
+		player = ThePlayerList->getNthPlayer(m_playerIndex);
 	return m_filter.accepts(const_cast<Object *>(object), player);
 }
 // FUNCTION: BFME2 0x0055A8E2 size=16 name=?setLifetime@ScoredKillTracker@@QAEXI@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
