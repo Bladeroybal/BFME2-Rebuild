@@ -14,7 +14,9 @@
 #include "GameLogic/Module/DamageFilteredCreateObjectDieModuleData.h"
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
+#include "GameLogic/ObjectCreationList.h"
 #include "Common/Player.h"
+#include "Common/PlayerList.h"
 
 // The table retail passes to MultiIniFieldParse::add (VA 0x00C4ABE0), read back
 // entry by entry from the image.
@@ -76,6 +78,48 @@ void DamageFilteredCreateObjectDie::xfer(Xfer *xfer)
 }
 
 // FUNCTION: BFME2 0x00486015 size=212 name=?onDie@DamageFilteredCreateObjectDie@@UAEXPBVDamageInfo@@@Z evidence=N:ledger
+void DamageFilteredCreateObjectDie::onDie(const DamageInfo *damageInfo)
+{
+	if (!damageInfo || !isDieApplicable(damageInfo))
+		return;
+	const ModuleData *modData = getModuleData();
+	const DamageFilteredCreateObjectDieModuleData *data = static_cast<const DamageFilteredCreateObjectDieModuleData *>(modData);
+	if (!data)
+		return;
+	Object *obj = getObject();
+	if (!obj)
+		return;
+
+	if (data->m_damageTypeTriggersInstantly == damageInfo->in.m_damageSubType)
+	{
+		Object *source = TheGameLogic->findObjectByID(damageInfo->in.m_sourceID);
+		if (source)
+		{
+			ObjectCreationList::create(data->m_creationList, source, obj->getPosition(), NULL);
+			TheGameLogic->destroyObject(obj);
+		}
+	}
+	else if (TheGameLogic->getFrame() - m_unk0x18 < data->m_postFilterTriggeredDuration)
+	{
+		if (m_unk0x1C != -1)
+		{
+			Player *player = ThePlayerList->getNthPlayer(m_unk0x1C);
+			if (player && !player->isPlayerDead())
+			{
+				Object *primary = player->rva002AC629();
+				if (primary)
+				{
+					ObjectCreationList::create(data->m_creationList, primary, obj->getPosition(), NULL);
+					TheGameLogic->destroyObject(obj);
+				}
+			}
+		}
+	}
+	else
+	{
+		m_unk0x1C = -1;
+	}
+}
 
 // FUNCTION: BFME2 0x004860E9 size=77 name=?onDamage@DamageFilteredCreateObjectDie@@UAEXPAVDamageInfo@@@Z evidence=N:ledger
 void DamageFilteredCreateObjectDie::onDamage(DamageInfo *damageInfo)
