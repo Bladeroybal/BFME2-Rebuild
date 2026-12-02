@@ -27,6 +27,7 @@
 #include <float.h>
 #include "Common/GameAudio.h"
 #include "Common/RandomValue.h"
+#include "Common/Region3D.h"
 #include "GameLogic/AIStates.h"
 #include "GameLogic/AIDock.h"
 #include "GameLogic/Object.h"
@@ -2328,6 +2329,32 @@ Bool AIFollowPathState::computePath()
 
 
 // FUNCTION: BFME2 0x00345BCF size=220 name=?computePath@AIFollowPathAsTeamState@@MAE_NXZ evidence=N:ledger tier=A
+Bool AIFollowPathAsTeamState::computePath()
+{
+	if (g_bfmeCritterDesyncLog)
+	{
+		Rva002CEC0A *log = theLogicRandomLogFile;
+		if (log)
+			log->addLine("CritterDesync: ComputePath33");
+	}
+	Object *owner = getMachineOwner();
+	Coord3D pos;
+	pos.x = owner->getPosition()->x;
+	pos.y = owner->getPosition()->y;
+	AIUpdateInterface *ai = owner->getAI();
+	Region3D extent;
+	TheTerrainLogic->activeBoundaryExtent(&extent);
+	if (ai && !extent.isInRegionNoZ(&pos) && extent.isInRegionNoZ(&m_goalPosition))
+		return ai->computeQuickPath(&m_goalPosition);
+
+	if (g_bfmeCritterDesyncLog)
+	{
+		Rva002CEC0A *log = theLogicRandomLogFile;
+		if (log)
+			log->addLine("CritterDesync: ComputePath34");
+	}
+	return AIInternalMoveToState::computePath();
+}
 
 // FUNCTION: BFME2 0x00345CFA size=6 name=?name@Rva00345CFANamed@@QBEPBDXZ evidence=?:placeholder tier=A
 const char *AIAttackMoveToState::GetSnapshotName() const
