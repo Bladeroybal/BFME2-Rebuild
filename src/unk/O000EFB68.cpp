@@ -1,3 +1,4 @@
+// Portions derived from Command & Conquer Generals and Command & Conquer Generals Zero Hour, (c) Electronic Arts Inc., GPL-3.0-or-later; see LICENSE and NOTICE.
 // cl: /O1
 #include "WW3D2/ShadowGeometry.h"
 
@@ -7,6 +8,9 @@
 // Extents and edges are hypotheses; byte verification alone does not establish original TU boundaries.
 // Edges: left=no-edge-evidence right=unknown-rows; proof_first=false
 // Hypothesis rules: hypothesis:K, hypothesis:Z, hypothesis:name:invented
+#include <new>
+#include "GameClient/W3DShadowGeometry.h"
+
 // FUNCTION: BFME2 0x000EFB68 size=49 name=?rva000EFB68@Rva000EFB68@@QAEXHHPAX@Z evidence=?:placeholder tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x000EFB99 size=172 name=?Create@Geometry@@QAEHHH@Z evidence=N:ledger tier=B hypothesis:K
@@ -64,8 +68,26 @@ const Vector3 *Geometry::SetVertex(int vertId, const Vector3 *vertex)
 // FUNCTION: BFME2 0x000EFD4B size=44 name=??0W3DShadowGeometryMesh@@QAE@XZ evidence=N:ledger tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x000EFD77 size=41 name=?allocateNeighbors@W3DShadowGeometryMesh@@IAE_NH@Z evidence=N:ledger tier=B hypothesis:K
+Bool W3DShadowGeometryMesh::allocateNeighbors(Int numPolys)
+{
+	m_polyNeighbors = new PolyNeighbor[numPolys];
+	if (m_polyNeighbors == NULL)
+		return FALSE;
+
+	m_numPolyNeighbors = numPolys;
+	return TRUE;
+}
 
 // FUNCTION: BFME2 0x000EFDA0 size=27 name=?deleteNeighbors@W3DShadowGeometryMesh@@IAEXXZ evidence=N:ledger tier=B hypothesis:K
+void W3DShadowGeometryMesh::deleteNeighbors(void)
+{
+	if (m_polyNeighbors)
+	{
+		delete[] m_polyNeighbors;
+		m_polyNeighbors = NULL;
+		m_numPolyNeighbors = 0;
+	}
+}
 
 // FUNCTION: BFME2 0x000EFDBB size=59 name=?addSilhouetteIndices@W3DVolumetricShadow@@IAEXHFF@Z evidence=N:ledger tier=B hypothesis:K
 
