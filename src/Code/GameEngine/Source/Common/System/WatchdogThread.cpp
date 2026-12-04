@@ -35,6 +35,43 @@ void Watchdog::heartbeat()
 	}
 }
 // FUNCTION: BFME2 0x002254CA size=227 name=?Thread_Function@Watchdog@@UAEXXZ evidence=N:ledger tier=B hypothesis:cohesion
+void Watchdog::Thread_Function()
+{
+	while (true)
+	{
+		MutexClass::LockClass mutexLock(m_mutex, 1000);
+		if (!mutexLock.Failed())
+			break;
+
+		lock();
+		time_t lastHeartbeat = m_lastHeartbeatTime;
+		Int pauseCount = m_pauseCount;
+		unlock();
+
+		time_t now;
+		time(&now);
+
+		if (pauseCount < 0 && now >= m_unk0x68)
+		{
+			time_t delta = now - m_unk0x5C;
+			if (delta > m_warnSec)
+			{
+				m_unk0x68 = now + m_hangSec;
+				m_unk0x5C = m_unk0x68;
+			}
+			else
+			{
+				if (lastHeartbeat != 0 && lastHeartbeat < now)
+				{
+					time_t sinceHeartbeat = now - lastHeartbeat;
+					if (sinceHeartbeat > m_intervalSec)
+						reportWatchdog();
+				}
+				m_unk0x5C = now;
+			}
+		}
+	}
+}
 
 // FUNCTION: BFME2 0x002255AD size=105 name=?reportWatchdog@Watchdog@@UAEXXZ evidence=N:ledger tier=A
 void Watchdog::reportWatchdog()
