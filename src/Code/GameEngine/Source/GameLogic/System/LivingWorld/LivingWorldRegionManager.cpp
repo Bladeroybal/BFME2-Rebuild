@@ -8,6 +8,7 @@
 // Hypothesis rules: none; hard membership, hypothetical extent
 #include "GameLogic/ArmySwapView.h"
 #include "GameLogic/LivingWorldRegionManager.h"
+#include "GameLogic/LivingWorldRegionBonusRule.h"
 #include "GameLogic/LivingWorldBattle.h"
 #include "GameLogic/LivingWorldRegion.h"
 #include "GameLogic/LivingWorldPlayer.h"
@@ -47,6 +48,12 @@ bool LivingWorldPlayer::rva0020E312(const LivingWorldPlayer *other) const
 // FUNCTION: BFME2 0x0020E4AA size=18 name=?bfmeHasAny@Gen_003BD6A0@@QBEHXZ evidence=N:ledger tier=A
 
 // FUNCTION: BFME2 0x0020E4BC size=12 name=?getNextRuleID@LivingWorldRegionBonusRule@@CAHXZ evidence=N:ledger tier=A
+Int LivingWorldRegionBonusRule::s_ruleCount;
+
+Int LivingWorldRegionBonusRule::getNextRuleID()
+{
+	return ++s_ruleCount;
+}
 
 // FUNCTION: BFME2 0x0020E4C8 size=57 name=?rva0020E4C8@LivingWorldRegionManager@@QAE_NXZ evidence=?:placeholder tier=A
 
