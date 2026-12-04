@@ -248,6 +248,44 @@ void Eva::parseOtherEvaEventsToBlock(INI *ini, void *, void *store, const void *
 // FUNCTION: BFME2 0x001DEA96 size=243 name=?iniParsePredefinedEvaEvent@Eva@@SAXPAVINI@@@Z evidence=N:ledger
 
 // FUNCTION: BFME2 0x001DEB8A size=108 name=?messageToName@Eva@@QAE?AVAsciiString@@H@Z evidence=N:ledger
+static const char *s_predefinedEvaEventNames[] =
+{
+    "DefaultEvaEvent",
+    "BeaconDetected",
+    "GeneralLevelUp",
+    "UnitLevelUp",
+    "UpgradeComplete",
+    "CastleBreached",
+    "AllyDefeated",
+    "EnemyDefeated",
+    "EnemyCampDestroyed",
+    "CampDestroyed",
+    "AllyCampDestroyed",
+    "BuildQueuePausedDueToCPLimit",
+    "CannotBuildDueToCPLimit",
+    "BuildQueuePausedDueToFunds",
+    "CannotBuildDueToFunds",
+    "WallsBeingClimbed",
+    "BuildingBeingStolen",
+    "BuildingStolen",
+    "WorldMustBattle",
+    "WorldMustRetreat",
+    "WorldMustChooseOwner",
+    "WorldRegionLostUncontested",
+};
+
+AsciiString Eva::messageToName(int message)
+{
+    if (message == EVA_INVALID)
+        return AsciiString("EVA_INVALID");
+    if (message < 22)
+        return AsciiString(s_predefinedEvaEventNames[message]);
+    for (EvaNameMap::iterator it = m_eventNameMap.begin(); it != m_eventNameMap.end(); ++it) {
+        if (it->second == message)
+            return it->first;
+    }
+    return AsciiString("<Unknown>");
+}
 
 // FUNCTION: BFME2 0x001DEC48 size=227 name=?xferEvaEventID@Eva@@QAEXPAVXfer@@PAH@Z evidence=N:ledger
 void Eva::xferEvaEventID(Xfer *xfer, int *eventID)
