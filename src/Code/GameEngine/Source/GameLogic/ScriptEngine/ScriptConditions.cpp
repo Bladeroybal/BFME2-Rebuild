@@ -882,6 +882,30 @@ Bool ScriptConditions::evaluatePlayerCompareLightPoints(Parameter *pPlayerParm, 
 }
 
 // FUNCTION: BFME2 0x003E5017 size=157 name=?evaluateCanBuildObjectTypeAtBase@ScriptConditions@@IAE_NPAVParameter@@00@Z evidence=N:ledger
+Bool ScriptConditions::evaluateCanBuildObjectTypeAtBase(Parameter *pPlayerParm, Parameter *pBaseParm, Parameter *pTypeParm)
+{
+	const ThingTemplate *tmpl = TheThingFactory->findTemplate(pTypeParm->getString());
+	if (!tmpl)
+		return false;
+	Object *base = TheScriptEngine->getUnitNamed(pBaseParm);
+	if (!base)
+		return false;
+	Int playerMask = TheScriptEngine->rva00357B82(pPlayerParm);
+	if (!playerMask)
+		return false;
+	Player *player = ThePlayerList->getPlayerFromMask(playerMask);
+	if (!player)
+		return false;
+	if (base->getControllingPlayer() != player)
+		return false;
+	if (player != base->getControllingPlayer())
+		return false;
+	UpdateModule *module = base->findUpdateModule(CastleBehavior::rva0003955DA());
+	CastleBehavior *castle = static_cast<CastleBehavior *>(module);
+	if (castle && castle->hasFreeFoundation(tmpl))
+		return true;
+	return false;
+}
 
 // FUNCTION: BFME2 0x003E50B4 size=81 name=?evaluateNamedCanPathToWaypoint@ScriptConditions@@IAE_NPAVParameter@@0@Z evidence=N:ledger
 Bool ScriptConditions::evaluateNamedCanPathToWaypoint(Parameter *pUnitParm, Parameter *pWaypointParm)
@@ -1185,6 +1209,38 @@ Bool ScriptConditions::evaluateUnitHasObjectStatus(Parameter *unitParm, Paramete
 }
 
 // FUNCTION: BFME2 0x003E5B11 size=243 name=?evaluateCanBuildAtBase@ScriptConditions@@IAE_NPAVParameter@@0@Z evidence=N:ledger
+Bool ScriptConditions::evaluateCanBuildAtBase(Parameter *pPlayerParm, Parameter *pBaseParm)
+{
+	Object *base = TheScriptEngine->getUnitNamed(pBaseParm);
+	if (!base)
+		return false;
+	Int playerMask = TheScriptEngine->rva00357B82(pPlayerParm);
+	if (!playerMask)
+		return false;
+	Player *player = ThePlayerList->getPlayerFromMask(playerMask);
+	if (!player)
+		return false;
+	if (base->getControllingPlayer() != player)
+		return false;
+	if (player != base->getControllingPlayer())
+		return false;
+	UpdateModule *module = base->findUpdateModule(CastleBehavior::rva0003955DA());
+	CastleBehavior *castle = static_cast<CastleBehavior *>(module);
+	if (castle)
+	{
+		if (castle->hasFreeFoundation(NULL))
+			return true;
+	}
+	else if (base->isKindOf(KINDOF_BASE_FOUNDATION))
+	{
+		static const NameKeyType key_FoundationAIUpdate = TheNameKeyGenerator->nameToKey("FoundationAIUpdate");
+		UpdateModule *foundationModule = base->findUpdateModule(key_FoundationAIUpdate);
+		FoundationAIUpdate *foundation = static_cast<FoundationAIUpdate *>(foundationModule);
+		if (foundation && !foundation->hasBuilder())
+			return true;
+	}
+	return false;
+}
 
 // FUNCTION: BFME2 0x003E5C04 size=173 name=?evaluatePlayerHasKilledKindOfUnits@ScriptConditions@@IAE_NPAVParameter@@00@Z evidence=N:ledger
 Bool ScriptConditions::evaluatePlayerHasKilledKindOfUnits(Parameter *pPlayerParm, Parameter *pCountParm, Parameter *pKindOfParm)
