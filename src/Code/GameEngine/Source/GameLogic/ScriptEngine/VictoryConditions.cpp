@@ -80,6 +80,12 @@ bool VictoryConditions::isLocalAlliedDefeat(void)
 }
 
 // FUNCTION: BFME2 0x004200FD size=19 name=?rva004200FD@Rva004200FD@@QAE_NXZ evidence=?:placeholder tier=A
+Bool VictoryConditions::isLocalDefeat(void)
+{
+	if (m_isObserver)
+		return false;
+	return m_localPlayerDefeated;
+}
 
 // FUNCTION: BFME2 0x00420110 size=111 name=?rva00420110@VictoryConditions@@QAEXXZ evidence=?:placeholder tier=A
 
