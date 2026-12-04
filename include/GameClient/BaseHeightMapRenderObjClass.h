@@ -23,6 +23,7 @@ class WorldHeightMap;
 class W3DShroud;
 class W3DTaint;
 class W3DBibBuffer;
+class W3DPropBuffer;
 class RefRenderObjListIterator;
 class Vector3;
 enum Scorches;
@@ -110,7 +111,8 @@ public:
 	AsciiString m_unk0x382C;	// the first string writeEnvironmentData saves
 	UnsignedByte m_unk0x3830[4];
 	Bool m_unk0x3834;		// the byte writeEnvironmentData saves after the water values
-	UnsignedByte m_unk0x3835[0x27];
+	UnsignedByte m_unk0x3835[0x23];
+	W3DPropBuffer *m_propBuffer;
 	W3DBibBuffer *m_bibBuffer;
 	UnsignedByte m_unk0x3860[0x18];
 	W3DShroud *m_shroud;
