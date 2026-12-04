@@ -124,6 +124,17 @@ Int internObjectFilterRecord(ObjectFilterRecord *entry)
 }
 
 // FUNCTION: BFME2 0x00361817 size=162 name=?isForbidden@ObjectFilter@@QAE_NW4KindOfType@@@Z evidence=N:ledger tier=A
+Bool ObjectFilter::isForbidden(KindOfType kind)
+{
+	if (m_recordIndex >= TheObjectFilterRecords.end() - TheObjectFilterRecords.begin())
+		return true;
+
+	if (m_recordIndex == INVALID_FILTER_RECORD)
+		m_recordIndex = internObjectFilterRecord(&ObjectFilterRecord());
+
+	KindOfMaskType excluded = TheObjectFilterRecords[m_recordIndex].m_excludedKinds;
+	return excluded.test(kind);
+}
 
 // FUNCTION: BFME2 0x003618B9 size=601 name=?testTemplate@ObjectFilter@@QAE_NPBVThingTemplate@@PBVPlayer@@1@Z evidence=N:ledger tier=A
 
