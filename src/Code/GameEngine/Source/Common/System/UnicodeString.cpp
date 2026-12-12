@@ -391,10 +391,14 @@ AsciiString &AsciiString::operator+=(char c)
 // FUNCTION: BFME2 0x00006664 size=26 name=??0UnicodeString@@QAE@ABV0@HH@Z evidence=N:ledger tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x0000667E size=18 name=??4UnicodeString@@QAEAAV0@PBG@Z evidence=N:ledger tier=B hypothesis:K
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+UnicodeString &(UnicodeString::*UnicodeStringAssignText)(const unsigned short *) = &UnicodeString::operator=;
 
 // FUNCTION: BFME2 0x00006690 size=30 name=??4UnicodeString@@QAEAAV0@G@Z evidence=N:ledger tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x000066AE size=18 name=??YUnicodeString@@QAEAAV0@PBG@Z evidence=N:ledger tier=B hypothesis:K
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+UnicodeString &(UnicodeString::*UnicodeStringAppendText)(const unsigned short *) = &UnicodeString::operator+=;
 
 // FUNCTION: BFME2 0x000066C0 size=30 name=??YUnicodeString@@QAEAAV0@G@Z evidence=N:ledger tier=B hypothesis:K
 UnicodeString &UnicodeString::operator+=(unsigned short c)
