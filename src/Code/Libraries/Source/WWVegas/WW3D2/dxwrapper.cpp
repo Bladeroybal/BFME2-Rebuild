@@ -1494,6 +1494,8 @@ unsigned DX8_Thread_Recursion_Depth()
 }
 
 // FUNCTION: BFME2 0x0011F680 size=39 name=?Clamp@WWMath@@SAMMMM@Z evidence=N:ledger tier=A
+// WWMath::Clamp is a header inline; retail keeps its out-of-line copy in this unit.
+extern Real (*const WWMathClamp)(Real, Real, Real) = &WWMath::Clamp;
 
 // FUNCTION: BFME2 0x0011FB10 size=48 name=?Get_Length@StringClass@@QBEHXZ evidence=N:ledger tier=A
 
