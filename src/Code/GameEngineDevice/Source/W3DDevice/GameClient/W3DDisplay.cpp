@@ -32,6 +32,7 @@
 #include "WW3D2/DX8DeviceLock.h"
 #include "Common/GameLOD.h"
 #include "GameClient/BaseHeightMapRenderObjClass.h"
+#include "Common/ThingTemplate.h"
 
 extern Bool ClipLine2D(ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2, IRegion2D *clipRegion);
 
@@ -629,6 +630,8 @@ Object *ObjectIterator::next() throw()
 }
 
 // FUNCTION: BFME2 0x000456AC size=21 name=?isKindOf@ThingTemplate@@QBE_NW4KindOfType@@@Z evidence=N:ledger tier=A
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+Bool (ThingTemplate::*ThingTemplateIsKindOf)(KindOfType t) const = &ThingTemplate::isKindOf;
 
 // FUNCTION: BFME2 0x000456C1 size=8 name=?rva000456C1@Rva000456C1Owner@@QAE_NH@Z evidence=?:placeholder tier=A
 
