@@ -41,6 +41,7 @@ public:
 	// Creates the portal waypoints.
 	void createWaypoints();
 	void rva00460CBA(Coord3D *out);
+	Bool IsEndPortalAboveWall(Coord3D *pos);
 
 protected:
 	virtual const char *GetSnapshotName() const;
